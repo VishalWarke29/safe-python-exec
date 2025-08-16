@@ -250,6 +250,10 @@ def _nsjail_cmd(jobdir: Path):
     # Program to run
     cmd += ["--", PYTHON_BIN if which(PYTHON_BIN) else "python", "/work/runner.py"]
     return cmd
+@app.get("/")
+def index():
+    return {"ok": True, "message": "Safe Python Exec service. Try /healthz or POST /execute."}
+
 
 @app.post("/execute")
 def execute():
