@@ -205,10 +205,8 @@ from shutil import which
 from flask import Flask, request, jsonify
 from app.validation import validate_script, clamp_text
 
-# Cloud Run sets K_SERVICE; use it to decide whether to skip nsjail
 IN_CLOUDRUN = bool(os.getenv("K_SERVICE"))
 
-# Prefer the container Python when available; fall back to "python" locally.
 PYTHON_BIN = "/usr/local/bin/python"
 
 app = Flask(__name__)
@@ -220,13 +218,6 @@ def write_job_files(jobdir: Path, script_src: str):
     shutil.copy(runner_src, jobdir / "runner.py")
 
 def _nsjail_cmd(jobdir: Path):
-    """
-    Build an nsjail command that:
-      - gives a writable /work (bind-mounted jobdir)
-      - mounts system dirs RO
-      - mounts /proc read-only (safer; can be switched to --disable_proc if needed)
-    Note: requires docker run with extra capabilities (SYS_ADMIN, etc.).
-    """
     ro_candidates = [
         "/usr", "/usr/local", "/usr/local/bin", "/usr/local/lib",
         "/lib", "/lib64", "/bin", "/sbin", "/etc", "/dev"

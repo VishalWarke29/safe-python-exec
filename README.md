@@ -215,6 +215,8 @@ Grab the service URL from the output, then test:
 ```bash
 SERVICE_URL="https://safe-python-exec-xxxxxxxxx-uc.a.run.app"
 
+curl -sS $SERVICE_URL/
+
 curl -sS $SERVICE_URL/healthz
 
 curl -sS $SERVICE_URL/execute   -H "Content-Type: application/json"   -d '{"script":"def main():
