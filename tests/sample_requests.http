@@ -1,0 +1,19 @@
+### Test Script Execution
+POST http://localhost:8080/execute
+Content-Type: application/json
+
+{
+  "script": "def main():\n    print(\"Hello\")\n    return {\"x\": 1}"
+}
+
+### Get Health Status  
+GET http://localhost:8080/healthz
+
+### Example cURL Command
+# POST /execute
+curl -X POST http://localhost:8080/execute \
+  -H "Content-Type: application/json" \
+  -d '{"script":"def main():\n    print(\\"Hello\\")\n    return {\\"x\\":1}"}'
+
+# GET /healthz  
+curl http://localhost:8080/healthz

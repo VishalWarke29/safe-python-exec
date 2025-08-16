@@ -1,0 +1,23 @@
+steps:
+  # Build the container image
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['build', '-t', 'gcr.io/$PROJECT_ID/python-exec-service', '.']
+
+  # Push the container image  
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'gcr.io/$PROJECT_ID/python-exec-service']
+
+  # Deploy to Cloud Run
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    args: ['gcloud', 'run', 'deploy', 'python-exec-service',
+           '--image', 'gcr.io/$PROJECT_ID/python-exec-service',
+           '--platform', 'managed',
+           '--region', 'us-central1', 
+           '--cpu', '1',
+           '--memory', '512Mi',
+           '--timeout', '60s',
+           '--concurrency', '80',
+           '--max-instances', '5',
+           '--set-env-vars', 'PYTHONUNBUFFERED=1']
+
+images: ['gcr.io/$PROJECT_ID/python-exec-service']
