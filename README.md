@@ -86,7 +86,7 @@ safe-python-exec/
 │  ├─ runner.py        # Loads /work/user_script.py, captures prints, validates return
 │  └─ validation.py    # AST-based validation and basic script checks
 ├─ tests/
-│  └─ test_scripts.py  # Example unit tests (optional)
+│  └─ test_scripts.py  # Examples
 ├─ requirements.txt
 ├─ Dockerfile
 └─ README.md
